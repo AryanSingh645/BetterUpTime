@@ -26,7 +26,7 @@ model Website {
 
 model Region {
   id    String        @id @default(uuid())
-  name  String
+  name  String        @unique
   ticks WebsiteTick[]
 }
 
@@ -37,7 +37,7 @@ model WebsiteTick {
   region_id     String
   response_time Int
   createdAt     DateTime      @default(now())
-  region        Region        @relation(fields: [region_id], references: [id])
+  region        Region        @relation(fields: [region_id], references: [name])
   website       Website       @relation(fields: [website_id], references: [id])
 }
 
