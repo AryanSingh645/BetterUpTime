@@ -1,11 +1,12 @@
 import axios from "axios";
-import {xreadGroup, xack, xackBulk, xadd} from "redis-streams/client"
+import {xreadGroup, xack, xackBulk, xadd, ensureConsumerGroup} from "redis-streams/client"
 
 const REGION_ID = process.env.REGION_ID!;
 const WORKER_ID = process.env.WORKER_ID!;
+const STREAM_NAME = process.env.STREAM_NAME!
 
-if (!REGION_ID || !WORKER_ID) {
-    console.error("REGION_ID and WORKER_ID must be set in environment variables.");
+if (!REGION_ID || !WORKER_ID || !STREAM_NAME) {
+    console.error("REGION_ID and WORKER_ID and STREAM_NAME must be set in environment variables.");
     throw new Error("Missing environment variables");
 }
 
@@ -36,8 +37,11 @@ async function checkHealth(url : string, websiteId : string) {
 
 async function main() {
     try {
+        // Startup check
+        await ensureConsumerGroup(STREAM_NAME, REGION_ID)
+
         while (true) {
-            const eventRead = await xreadGroup(process.env.STREAM_NAME!, REGION_ID, WORKER_ID, 2) as xreadGroupResponse[];
+            const eventRead = await xreadGroup(STREAM_NAME, REGION_ID, WORKER_ID, 2) as xreadGroupResponse[];
             if(!eventRead || eventRead.length === 0 || !eventRead[0]?.messages){
                 continue;
             }
@@ -59,7 +63,7 @@ async function main() {
 
                 const ackIds = webHealths.filter((w) => w.status == 'fulfilled').map((w) => w.value)
                 if(ackIds.length > 0){
-                    await xackBulk(process.env.STREAM_NAME!, REGION_ID, ackIds)
+                    await xackBulk(STREAM_NAME, REGION_ID, ackIds)
                 }
 
                 console.log(`----------------------------${WORKER_ID}---------------------------`)

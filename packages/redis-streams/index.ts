@@ -16,6 +16,15 @@ interface DBWriteEvent {
     websiteId: string;
 }
 
+export const ensureConsumerGroup = async(STREAM_NAME: string, GROUP_NAME: string) => {
+    try {
+        await client.xGroupCreate(STREAM_NAME, GROUP_NAME, '$', {MKSTREAM: true})
+    } catch (error : any) {
+        if(error?.message?.includes("BUSYGROUP")) return;
+        throw error;
+    }
+}
+
 export const xadd = async (STREAM_NAME: string, event: WebsiteEvent | DBWriteEvent) => {
     try {
         const eventData: Record<string, string> = {};

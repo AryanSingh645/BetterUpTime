@@ -1,4 +1,4 @@
-import {xackBulk, xreadGroup} from "redis-streams/client"
+import {ensureConsumerGroup, xackBulk, xreadGroup} from "redis-streams/client"
 import {prisma} from "store/client"
 
 const REGION_ID = process.env.REGION_ID
@@ -24,8 +24,27 @@ type xreadGroupResponse = {
     messages: messageType[];
 }
 
+const ensureRegion = async() => {
+    try {
+        await prisma.region.upsert({
+            where: {name: REGION_ID},
+            update: {},
+            create: {name: REGION_ID}
+        })
+        console.log(`Region ${REGION_ID} is ready.`);
+    } catch (error) {
+        console.log("Error in startup code in db-writer worker", error)
+        throw error;
+    }
+}
+
 const main = async() => {
     try { // NOTE: try-catch block for xread error-handling
+        
+        // Startup check
+        await ensureRegion();
+        await ensureConsumerGroup(STREAM_NAME, REGION_ID);
+
         while(true){
             const eventRead = await xreadGroup(STREAM_NAME, REGION_ID, WORKER_ID, 100) as xreadGroupResponse[];
 
