@@ -443,9 +443,9 @@
 			"typeName": "shape"
 		},
 		{
-			"x": -13.967731154179386,
-			"y": 534.41373412698,
-			"z": 0.6773742690914681,
+			"x": -6.548187160372187,
+			"y": -5.528488125141109,
+			"z": 0.6450880067949212,
 			"meta": {},
 			"id": "camera:page:page",
 			"typeName": "camera"
@@ -722,7 +722,7 @@
 			"editingShapeId": null,
 			"croppingShapeId": null,
 			"selectedShapeIds": [
-				"shape:TTxOKCeaahgIlnqrWfcYd"
+				"shape:SNIyn_QlzVf2CTuWBN2pi"
 			],
 			"hoveredShapeId": null,
 			"erasingShapeIds": [],
@@ -1148,6 +1148,48 @@
 			"typeName": "shape"
 		},
 		{
+			"x": 1799.4657093612036,
+			"y": 944.5420805634617,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:XmiDa3i3B1AoTWKA8Zeel",
+			"type": "text",
+			"props": {
+				"color": "light-violet",
+				"size": "m",
+				"w": 371.375,
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": true,
+				"scale": 1,
+				"richText": {
+					"type": "doc",
+					"attrs": {
+						"dir": "auto"
+					},
+					"content": [
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "betteruptime:dbwrite:AFRICA"
+								}
+							]
+						}
+					]
+				}
+			},
+			"parentId": "shape:TTxOKCeaahgIlnqrWfcYd",
+			"index": "ajy31AGp",
+			"typeName": "shape"
+		},
+		{
 			"x": 482.9888275618873,
 			"y": 275.15628064050946,
 			"rotation": 0,
@@ -1459,8 +1501,8 @@
 			"typeName": "shape"
 		},
 		{
-			"x": 1787.690407523111,
-			"y": 639.1573920792006,
+			"x": 1795.441287941493,
+			"y": 578.7005248158189,
 			"rotation": 0,
 			"isLocked": false,
 			"opacity": 1,
@@ -1470,7 +1512,7 @@
 			"props": {
 				"color": "light-violet",
 				"size": "m",
-				"w": 374.72393798828125,
+				"w": 356.765625,
 				"font": "draw",
 				"textAlign": "start",
 				"autoSize": true,
@@ -1489,7 +1531,7 @@
 							"content": [
 								{
 									"type": "text",
-									"text": "betteruptime:website-dbwrite"
+									"text": "betteruptime:dbwrite:INDIA"
 								}
 							]
 						}
@@ -1550,8 +1592,8 @@
 			"typeName": "shape"
 		},
 		{
-			"x": 1306.7398248998772,
-			"y": 507.1889897522024,
+			"x": 1319.1412335692887,
+			"y": 555.2444483461725,
 			"rotation": 0,
 			"isLocked": false,
 			"opacity": 1,
@@ -2271,13 +2313,13 @@
 			"brush": null,
 			"scribbles": [],
 			"cursor": {
-				"type": "default",
+				"type": "move",
 				"rotation": 0
 			},
 			"isFocusMode": false,
 			"exportBackground": true,
 			"isDebugMode": false,
-			"isToolLocked": false,
+			"isToolLocked": true,
 			"screenBounds": {
 				"x": 0,
 				"y": 0,
